@@ -38,7 +38,7 @@ flowchart TB
     end
 
     subgraph HardwareLayer["🖨️ Hardware & Export Peripherals"]
-        Thermal["🧾 ESC/POS Bluetooth Printer\n(58mm / 80mm Cash Receipts)"]
+        Thermal["🧾 Receipt Layouts\n(58mm / 80mm Cash Receipts)"]
         PDF["📄 Vector PDF Engine\n(10 Switchable Designer Templates)"]
         WhatsApp["💬 WhatsApp Fast Dispatch\n(wa.me Payment Reminders)"]
     end
@@ -60,13 +60,13 @@ flowchart TB
 
 | Feature | Free Forever Starter | Pro Tier Unlimited | Technical Implementation |
 | :--- | :---: | :---: | :--- |
-| **Document Creation** | 10 / Month | **Unlimited ⚡** | SQLite Transaction Engine |
+| **Document Creation** | **Unlimited** (from 1.1.0) | **Unlimited ⚡** | SQLite Transaction Engine |
 | **Trade Catalogues** | 34+ Trade SOP Presets | **34+ Trade SOP Presets** | Instant JSON Seed Loader |
 | **Privacy & Storage** | 100% Local SQLite | 100% Local SQLite | AES-256 Checksum Encryption |
-| **Ad Experience** | Non-intrusive AdMob | **100% Ad-Free (0 Ads SDK)** | Dynamic Tree-shaken AdService |
-| **PDF Watermark** | Sponsored Watermark | **Clean Custom Branding** | High-Res PDF Spooler |
+| **Ad Experience** | Non-intrusive AdMob | **100% Ad-Free** | Dynamic Tree-shaken AdService |
+| **PDF Branding** | Small "Created with ProBill" line | **Clean Custom Branding** | High-Res PDF Spooler |
 | **Cloud Backup** | Manual Snapshot Export | **Automated Nightly BYOC** | Direct OAuth 2.0 / CloudKit |
-| **Hardware Printing** | 58mm / 80mm ESC/POS | 58mm / 80mm ESC/POS | Native Bluetooth Spooler |
+| **Hardware Printing** | 58mm / 80mm ESC/POS | 58mm / 80mm ESC/POS | Android Print System |
 
 ---
 

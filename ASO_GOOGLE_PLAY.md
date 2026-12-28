@@ -26,14 +26,14 @@ graph TD
 pie title Listing Copy Character Utilization
     "App Title Used (29)" : 29
     "App Title Remaining (1)" : 1
-    "Short Description Used (77)" : 77
-    "Short Description Remaining (3)" : 3
+    "Short Description Used (76)" : 76
+    "Short Description Remaining (4)" : 4
 ```
 
 | Console Input Field | Production Metadata | Character Count / Limit | Compliance Status |
 | :--- | :--- | :---: | :---: |
 | **App Title** | `ProBill: Estimates & Invoices` | **29 / 30** | ✅ 100% Compliant |
-| **Short Description** | `Fast offline invoice maker, estimates, POS thermal receipts & tax calculator.` | **77 / 80** | ✅ 100% Compliant |
+| **Short Description** | `Free invoices and estimates with before/after photos and customer signature.` | **76 / 80** | ✅ Within limit |
 | **Package Name** | `com.jinimedia.probill_invoice_estimate` | Reverse Domain | ✅ Certified |
 | **Category** | Business / Productivity / Finance | Store Standard | ✅ Verified |
 | **Developer Email** | `jinimedia.inc@gmail.com` | Official Support | ✅ Active |
@@ -57,30 +57,30 @@ flowchart LR
 ### 🔐 Keystore Parameter Reference:
 - **Keystore File**: `android/app/upload-keystore.jks`
 - **Key Alias**: `probill_upload_key`
-- **Store & Key Password**: `probill2026pass`
+- **Store & Key Password**: kept only in the local `key.properties` file. Never write it in this repository.
 - **Certificate Identity**: `CN=Jini Media Inc, OU=Mobile, O=Jini Media Inc, L=Surat, ST=Gujarat, C=IN`
 - **Protection**: Secured via `.gitignore` (`key.properties`, `*.jks`, `*.keystore`)
 
 ---
 
-## 📈 Monetization & Watermark Policy
+## 📈 Monetization Policy (from version 1.1.0)
 
 ```mermaid
 stateDiagram-v2
     [*] --> FreeTier: App Launch
     
     state FreeTier {
-        [*] --> StandardQuota: 10 Invoices / Month
-        StandardQuota --> QuotaReached: 10th Invoice Created
-        QuotaReached --> RewardedAdPrompt: User clicks "Create Invoice"
-        RewardedAdPrompt --> BonusUnlocked: Watches AdMob Rewarded Video
-        BonusUnlocked --> StandardQuota: +1 Bonus Invoice Granted
+        [*] --> UnlimitedInvoices: Create, share and print free
+        UnlimitedInvoices --> AdAfterTask: Bill saved or shared
+        AdAfterTask --> UnlimitedInvoices: At most one ad per 90 seconds
+        UnlimitedInvoices --> OptionalVideo: User wants an extra
+        OptionalVideo --> UnlimitedInvoices: Extra unlocked
     }
 
     state ProTier {
         [*] --> UnlimitedMode: Auto-Renewing Sub / Lifetime
         UnlimitedMode --> ZeroAds: Complete Ad Suppression
-        UnlimitedMode --> CustomBrand: Watermark Removed
+        UnlimitedMode --> CustomBrand: ProBill Line Removed
         UnlimitedMode --> AutoBYOC: Scheduled Nightly Cloud Backup
     }
 
