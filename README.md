@@ -28,13 +28,13 @@ flowchart TB
     end
 
     subgraph DataLayer["🔒 100% Local Sovereign Data Layer"]
-        DB[("🗄️ Local SQLite Database\n(probill_sqlite_v3.db)")]
+        DB[("🗄️ Local SQLite Database\n(On This Device)")]
         Prefs["⚙️ SharedPreferences\n(Currency, Theme, Trade SOP)"]
     end
 
-    subgraph BYOCLayer["☁️ User-Owned Cloud Sync (BYOC)"]
-        GDrive["🇬 Google Drive AppData\n(/ProBill_Backups/)"]
-        ICloud["🍏 Apple iCloud Container\n(iCloud.com.jinimedia.probillInvoiceEstimate)"]
+    subgraph BYOCLayer["☁️ User-Owned Backup"]
+        GDrive["📤 Backup File\n(Share to Any App or Folder)"]
+        ICloud["☁️ Your Supabase Project\n(Optional, Pro)"]
     end
 
     subgraph HardwareLayer["🖨️ Hardware & Export Peripherals"]
@@ -47,8 +47,8 @@ flowchart TB
     State --> Engine
     State --> DB
     State --> Prefs
-    DB -.->|1-Tap Direct OAuth| GDrive
-    DB -.->|Native CloudKit Sync| ICloud
+    DB -.->|Manual Export| GDrive
+    DB -.->|HTTPS Sync| ICloud
     State --> Thermal
     State --> PDF
     State --> WhatsApp
@@ -62,11 +62,11 @@ flowchart TB
 | :--- | :---: | :---: | :--- |
 | **Document Creation** | **Unlimited** (from 1.1.0) | **Unlimited ⚡** | SQLite Transaction Engine |
 | **Trade Catalogues** | 34+ Trade SOP Presets | **34+ Trade SOP Presets** | Instant JSON Seed Loader |
-| **Privacy & Storage** | 100% Local SQLite | 100% Local SQLite | AES-256 Checksum Encryption |
+| **Privacy & Storage** | 100% Local SQLite | 100% Local SQLite | SHA-256 Checksum, Optional Password |
 | **Ad Experience** | Non-intrusive AdMob | **100% Ad-Free** | Dynamic Tree-shaken AdService |
 | **PDF Branding** | Small "Created with ProBill" line | **Clean Custom Branding** | High-Res PDF Spooler |
-| **Cloud Backup** | Manual Snapshot Export | **Automated Nightly BYOC** | Direct OAuth 2.0 / CloudKit |
-| **Hardware Printing** | 58mm / 80mm ESC/POS | 58mm / 80mm ESC/POS | Android Print System |
+| **Backup** | Manual Export | Manual Export + Your Own Supabase Sync | Share Sheet / HTTPS |
+| **Hardware Printing** | 58mm / 80mm Receipts | 58mm / 80mm Receipts | Android Print System |
 
 ---
 
@@ -78,20 +78,20 @@ sequenceDiagram
     actor Contractor as 👷 Contractor
     participant App as 📱 ProBill App
     participant SQLite as 🗄️ Local SQLite DB
-    participant Cloud as ☁️ User's GDrive / iCloud
+    participant Cloud as ☁️ User's Supabase Project
 
     Contractor->>App: Creates Estimate / Collects Cash
     App->>SQLite: Writes Record (Zero Cloud Latency)
     SQLite-->>App: Confirmed (Local Storage)
     
     rect rgb(20, 35, 60)
-    Note over App,Cloud: Optional BYOC Auto-Backup Trigger
-    App->>SQLite: Generate Encrypted Database Snapshot
-    App->>Cloud: Direct OAuth Upload to /ProBill_Backups/
-    Cloud-->>App: 200 OK (SHA-256 Checksum Verified)
+    Note over App,Cloud: Optional Pro Sync
+    App->>SQLite: Read Changed Records
+    App->>Cloud: Upload over HTTPS
+    Cloud-->>App: 200 OK
     end
     
-    App-->>Contractor: ✅ Saved & Backed Up to Personal Cloud
+    App-->>Contractor: ✅ Saved
 ```
 
 ---
@@ -113,7 +113,7 @@ probill-website/
     ├── feature_graphic.jpg    # Google Play Store Banner (1024x500)
     ├── screenshot_1.jpg       # 30-Second Estimates Mockup
     ├── screenshot_2.jpg       # Thermal POS & PDF Mockup
-    ├── screenshot_3.jpg       # 100% Offline & BYOC Cloud Mockup
+    ├── screenshot_3.jpg       # 100% Offline Mockup
     ├── screenshot_4.jpg       # 34+ Trade Catalogues Mockup
     └── screenshot_5.jpg       # Client Ledgers & WhatsApp Mockup
 ```

@@ -11,7 +11,7 @@
 
 ```mermaid
 graph TD
-    A["🔍 Organic Search / AdMob Campaign\n('Invoice Maker', 'Estimate Builder', 'POS Thermal')"] --> B["🖼️ Store Impression\n(App Icon V1 + Feature Graphic Banner)"]
+    A["🔍 Organic Search / AdMob Campaign\n('Invoice Maker', 'Estimate Builder', 'Proof of Work')"] --> B["🖼️ Store Impression\n(App Icon V1 + Feature Graphic Banner)"]
     B --> C["📄 Product Details Page View\n(Short Description + 5 Marketing Mockup Screenshots)"]
     C --> D["📲 High-Intent Installation\n(Under 30MB fast download, zero login barrier)"]
     D --> E["⚡ Instant 30-Second First Invoice\n(100% Offline SQLite, Pre-filled Trade SOP)"]
@@ -81,7 +81,7 @@ stateDiagram-v2
         [*] --> UnlimitedMode: Auto-Renewing Sub / Lifetime
         UnlimitedMode --> ZeroAds: Complete Ad Suppression
         UnlimitedMode --> CustomBrand: ProBill Line Removed
-        UnlimitedMode --> AutoBYOC: Scheduled Nightly Cloud Backup
+        UnlimitedMode --> OwnCloud: Sync to Your Own Supabase Project
     }
 
     FreeTier --> ProTier: Subscribes to Pro ($9.99/mo or $79.99/yr)
