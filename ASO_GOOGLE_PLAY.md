@@ -15,7 +15,7 @@ graph TD
     B --> C["📄 Product Details Page View\n(Short Description + 5 Marketing Mockup Screenshots)"]
     C --> D["📲 High-Intent Installation\n(Under 30MB fast download, zero login barrier)"]
     D --> E["⚡ Instant 30-Second First Invoice\n(100% Offline SQLite, Pre-filled Trade SOP)"]
-    E --> F["⭐️ 5-Star Store Review & Pro Upgrade\n(In-App Review Prompt + WhatsApp Sharing)"]
+    E --> F["⭐️ 5-Star Store Review\n(In-App Review Prompt + WhatsApp Sharing)"]
 ```
 
 ---
@@ -77,14 +77,6 @@ stateDiagram-v2
         OptionalVideo --> UnlimitedInvoices: Extra unlocked
     }
 
-    state ProTier {
-        [*] --> UnlimitedMode: Auto-Renewing Sub / Lifetime
-        UnlimitedMode --> ZeroAds: Complete Ad Suppression
-        UnlimitedMode --> CustomBrand: ProBill Line Removed
-        UnlimitedMode --> OwnCloud: Sync to Your Own Supabase Project
-    }
-
-    FreeTier --> ProTier: Subscribes to Pro ($9.99/mo or $79.99/yr)
 ```
 
 ---

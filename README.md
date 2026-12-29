@@ -34,7 +34,7 @@ flowchart TB
 
     subgraph BYOCLayer["☁️ User-Owned Backup"]
         GDrive["📤 Backup File\n(Share to Any App or Folder)"]
-        ICloud["☁️ Your Supabase Project\n(Optional, Pro)"]
+        ICloud["☁️ Your Supabase Project\n(Optional)"]
     end
 
     subgraph HardwareLayer["🖨️ Hardware & Export Peripherals"]
@@ -58,15 +58,15 @@ flowchart TB
 
 ## 🌟 Core Feature Matrix
 
-| Feature | Free Forever Starter | Pro Tier Unlimited | Technical Implementation |
-| :--- | :---: | :---: | :--- |
-| **Document Creation** | **Unlimited** (from 1.1.0) | **Unlimited ⚡** | SQLite Transaction Engine |
-| **Trade Catalogues** | 34+ Trade SOP Presets | **34+ Trade SOP Presets** | Instant JSON Seed Loader |
-| **Privacy & Storage** | 100% Local SQLite | 100% Local SQLite | SHA-256 Checksum, Optional Password |
-| **Ad Experience** | Non-intrusive AdMob | **100% Ad-Free** | Dynamic Tree-shaken AdService |
-| **PDF Branding** | Small "Created with ProBill" line | **Clean Custom Branding** | High-Res PDF Spooler |
-| **Backup** | Manual Export | Manual Export + Your Own Supabase Sync | Share Sheet / HTTPS |
-| **Hardware Printing** | 58mm / 80mm Receipts | 58mm / 80mm Receipts | Android Print System |
+| Feature | Included Free (from 1.1.0) | Technical Implementation |
+| :--- | :---: | :--- |
+| **Document Creation** | **Unlimited** | SQLite Transaction Engine |
+| **Trade Catalogues** | 34+ Trade SOP Presets | Instant JSON Seed Loader |
+| **Privacy & Storage** | 100% Local SQLite | SHA-256 Checksum, Optional Password |
+| **Ads** | Banner, native, interstitial, optional rewarded | Google AdMob |
+| **PDF Branding** | Small "Created with ProBill" line, removable per bill with a video | High-Res PDF Spooler |
+| **Backup** | Manual Export + Your Own Supabase Sync | Share Sheet / HTTPS |
+| **Hardware Printing** | 58mm / 80mm Receipts | Android Print System |
 
 ---
 
@@ -85,7 +85,7 @@ sequenceDiagram
     SQLite-->>App: Confirmed (Local Storage)
     
     rect rgb(20, 35, 60)
-    Note over App,Cloud: Optional Pro Sync
+    Note over App,Cloud: Optional Sync
     App->>SQLite: Read Changed Records
     App->>Cloud: Upload over HTTPS
     Cloud-->>App: 200 OK
@@ -102,7 +102,7 @@ sequenceDiagram
 probill-website/
 ├── 📄 index.html              # Modern, high-conversion App Landing Page
 ├── 🔒 privacy-policy.html     # GDPR & Apple 5.1.1 compliant Privacy Policy
-├── 📜 terms-of-use.html       # StoreKit & Google Play In-App Purchase Terms
+├── 📜 terms-of-use.html       # Terms of Use
 ├── 🛡️ data-safety.html        # Google Play Data Safety Nutrition Label
 ├── 🏷️ app-ads.txt             # Google AdMob Authorized Digital Seller line
 ├── ⚙️ .nojekyll               # GitHub Pages raw static routing bypass
