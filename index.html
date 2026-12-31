@@ -3,229 +3,271 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProBill: Estimates & Invoices - Offline Invoicing Suite for Contractors & Freelancers</title>
-  <meta name="description" content="The #1 Offline Invoicing, Estimate & Thermal POS App for Contractors & Freelancers. 34+ Trade Catalogues, 100% Private Local Storage, Multi-Country Tax.">
+  <title>ProBill: Estimates &amp; Invoices — Offline Billing for Small Businesses &amp; Contractors</title>
+  <meta name="description" content="Create PDF invoices, estimates, and payment receipts offline on your phone. Track payments, taxes, expenses, and profit &amp; loss for contractors, freelancers, and local businesses.">
+  <meta name="keywords" content="invoice software, estimate maker, contractor billing, small business accounting, profit and loss reporting, tax invoice, payment processing, field service management, receipt maker, bookkeeping software">
+  <meta property="og:title" content="ProBill: Estimates &amp; Invoices">
+  <meta property="og:description" content="Create clean PDF invoices and estimates, track payments and expenses, and manage business billing offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://probill-invoicing.web.app/">
+  <link rel="canonical" href="https://probill-invoicing.web.app/">
+  <link rel="icon" type="image/png" href="assets/app_icon.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .glow-cyan { box-shadow: 0 0 50px -10px rgba(6, 182, 212, 0.3); }
-    .glow-blue { box-shadow: 0 0 50px -10px rgba(37, 99, 235, 0.35); }
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
+<body class="bg-[#F4F6FB] text-[#0F172A] antialiased min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
 
-  <!-- TOP NAVBAR -->
-  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-3 group">
-        <img src="assets/app_icon.jpg" alt="ProBill App Icon" class="w-10 h-10 rounded-2xl shadow-md group-hover:scale-105 transition">
-        <div>
-          <span class="font-black text-xl text-white tracking-tight flex items-center gap-1.5">
-            ProBill <span class="bg-blue-600/20 border border-blue-500/30 text-blue-400 text-[10px] font-black px-2 py-0.5 rounded-full">v1.0</span>
-          </span>
-          <p class="text-[10px] font-bold text-slate-500">Estimates & Invoices</p>
+  <!-- NAVIGATION -->
+  <header class="border-b border-[#CBD5E1] bg-white/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-[60px] flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/app_icon.png" alt="ProBill" class="w-8 h-8 rounded-lg shadow-sm">
+        <div class="leading-none">
+          <span class="font-extrabold text-[17px] text-[#0F172A] tracking-tight block">ProBill</span>
+          <span class="text-[9.5px] font-semibold tracking-[0.12em] text-[#475569] uppercase block mt-0.5">Estimates &amp; Invoices</span>
         </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-400">
-        <a href="#features" class="hover:text-white transition">Features</a>
-        <a href="#trades" class="hover:text-white transition">34+ Trade Catalogues</a>
-        <a href="#pricing" class="hover:text-white transition">Pricing</a>
-        <a href="privacy-policy.html" class="hover:text-white transition">Privacy</a>
-        <a href="mailto:jinimedia.inc@gmail.com" class="hover:text-white transition">Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-[13.5px] font-semibold text-[#334155]">
+        <a href="#features" class="hover:text-[#1D4ED8] transition-colors">Features</a>
+        <a href="#trades" class="hover:text-[#1D4ED8] transition-colors">Industries</a>
+        <a href="#pricing" class="hover:text-[#1D4ED8] transition-colors">Pricing</a>
+        <a href="privacy-policy.html" class="hover:text-[#1D4ED8] transition-colors">Privacy</a>
+        <a href="contact.html" class="hover:text-[#1D4ED8] transition-colors">Contact</a>
       </nav>
 
-      <div class="flex items-center gap-3">
-        <a href="#download" class="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-black text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-cyan-500/20 transition transform hover:-translate-y-0.5">
-          📲 Get App Free
-        </a>
-      </div>
+      <a href="#download" class="bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-xs sm:text-[13px] px-4 py-2 rounded-lg transition-colors shadow-sm shrink-0">
+        Download App
+      </a>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
-  <section class="relative overflow-hidden py-16 sm:py-24 border-b border-slate-800">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-blue-600/20 to-cyan-400/20 blur-[120px] pointer-events-none rounded-full"></div>
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-8 relative z-10">
-      
-      <!-- BADGE -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-cyan-400 text-xs font-black shadow-inner">
-        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-        100% Offline • Zero Cloud Tracking • 34+ Trade Presets
+  <!-- HERO -->
+  <section class="bg-white border-b border-[#E2E8F0] pt-8 pb-12 sm:pt-11 sm:pb-14">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col items-center text-center">
+      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#ECFDF5] border border-[#6EE7B7] text-[#065F46] text-[11px] font-semibold leading-none tracking-wide mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#059669] shrink-0"></span>
+        <span>Works offline on your device</span>
       </div>
 
-      <!-- TITLE -->
-      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white tracking-tight leading-[1.1]">
-        Fastest Invoicing & POS <br class="hidden sm:inline">
-        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-cyan-300 to-emerald-400">
-          for Contractors & Freelancers
-        </span>
+      <h1 class="text-[32px] sm:text-[44px] lg:text-[50px] font-extrabold text-[#0F172A] tracking-[-0.025em] leading-[1.1] max-w-3xl mb-3.5">
+        Simple invoicing and estimates for everyday business
       </h1>
 
-      <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-400 leading-relaxed font-medium">
-        Generate studio-grade PDF estimates, dispatch instant WhatsApp payment links, and print 58mm/80mm Bluetooth thermal receipts in under 30 seconds. 100% offline with zero cloud liability.
+      <p class="max-w-[600px] text-[15px] sm:text-[16.5px] text-[#334155] leading-[1.55] mb-6">
+        Write quotes on the job site, turn them into PDF invoices, record partial or full payments, and share receipts — even offline.
       </p>
 
-      <!-- CTA BUTTONS -->
-      <div id="download" class="flex flex-wrap items-center justify-center gap-4 pt-2">
-        <a href="https://play.google.com/store/apps/details?id=com.jinimedia.probill_invoice_estimate" target="_blank" class="flex items-center gap-3 bg-slate-900 hover:bg-slate-800 border-2 border-slate-700 hover:border-slate-600 px-5 py-3 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5">
-          <span class="text-2xl">🤖</span>
-          <div class="text-left">
-            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">GET IT ON</p>
-            <p class="text-xs font-black text-white">Google Play</p>
+      <!-- STORE BADGES -->
+      <div id="download" class="flex flex-wrap items-center justify-center gap-3">
+        <!-- Google Play Official Style Badge -->
+        <a href="https://play.google.com/store/apps/details?id=com.jinimedia.probill_invoice_estimate" target="_blank" rel="noopener noreferrer"
+           aria-label="Get ProBill on Google Play"
+           class="inline-flex items-center gap-3 bg-[#0F172A] hover:bg-[#1E293B] border border-[#0F172A] px-5 py-2.5 rounded-xl transition-colors min-w-[192px] shadow-sm">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.497-1.464V3.278c0-.54.181-1.05.497-1.464z"/>
+            <path fill="#34A853" d="M17.213 8.58l-3.421 3.42 3.421 3.42 3.864-2.196c.734-.417.734-1.471 0-1.888L17.213 8.58z"/>
+            <path fill="#FBBC04" d="M3.609 22.186L13.792 12l3.421 3.42-12.169 6.915c-.553.314-1.158.181-1.435-.149z"/>
+            <path fill="#EA4335" d="M17.213 8.58L5.044 1.665c-.553-.314-1.158-.181-1.435.149L13.792 12l3.421-3.42z"/>
+          </svg>
+          <div class="text-left leading-tight">
+            <span class="block text-[9.5px] font-semibold text-slate-300 uppercase tracking-wider">Get it on</span>
+            <span class="block text-[16px] font-bold text-white tracking-tight">Google Play</span>
           </div>
         </a>
 
-        <a href="https://apps.apple.com/app/id647382910" target="_blank" class="flex items-center gap-3 bg-slate-900 hover:bg-slate-800 border-2 border-slate-700 hover:border-slate-600 px-5 py-3 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5">
-          <span class="text-2xl">🍏</span>
-          <div class="text-left">
-            <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">DOWNLOAD ON THE</p>
-            <p class="text-xs font-black text-white">App Store</p>
+        <!-- iOS App Store Coming Soon Badge -->
+        <div aria-disabled="true"
+             class="inline-flex items-center gap-3 bg-[#F1F5F9] border border-[#CBD5E1] px-5 py-2.5 rounded-xl min-w-[192px]">
+          <svg class="w-6 h-6 shrink-0 text-[#334155]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+          </svg>
+          <div class="text-left leading-tight">
+            <span class="block text-[9.5px] font-semibold text-[#475569] uppercase tracking-wider">iOS App Store</span>
+            <span class="block text-[15px] font-bold text-[#0F172A] tracking-tight">Coming soon</span>
           </div>
+        </div>
+      </div>
+
+      <!-- APP PREVIEW -->
+      <div class="mt-8 sm:mt-10 w-full max-w-4xl">
+        <div class="rounded-2xl overflow-hidden border border-[#CBD5E1] shadow-md bg-[#0F172A]">
+          <img src="assets/feature_graphic_v2.png" alt="ProBill invoicing and estimates preview" class="w-full h-auto block">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-12 sm:py-16 border-b border-[#E2E8F0] bg-[#F4F6FB]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 space-y-9">
+      <div class="max-w-2xl space-y-1.5">
+        <p class="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider">Features</p>
+        <h2 class="text-2xl sm:text-[34px] font-extrabold text-[#0F172A] tracking-tight leading-tight">Built for people who bill on the move</h2>
+        <p class="text-sm sm:text-[15px] text-[#334155]">No complicated setup or accounting jargon. Everything you need to quote, invoice, and get paid.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="space-y-3">
+          <div class="rounded-2xl overflow-hidden border border-[#CBD5E1] bg-white shadow-sm">
+            <img src="assets/shot_invoice.png" alt="Estimates and invoices screen" class="w-full h-auto block">
+          </div>
+          <h3 class="font-bold text-[#0F172A] text-[15.5px]">Clear estimates and invoices</h3>
+          <p class="text-[13.5px] text-[#334155] leading-relaxed">Add items, quantities, discounts, round-off, and local taxes (GST, VAT, or sales tax). Turn an accepted estimate into an invoice in one tap.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="rounded-2xl overflow-hidden border border-[#CBD5E1] bg-white shadow-sm">
+            <img src="assets/shot_receipts.png" alt="PDF and receipt layouts" class="w-full h-auto block">
+          </div>
+          <h3 class="font-bold text-[#0F172A] text-[15.5px]">PDF and receipt printing</h3>
+          <p class="text-[13.5px] text-[#334155] leading-relaxed">Export clean A4, Letter, 58mm, or 80mm receipt layouts using your phone's print and share menu, complete with your logo, signature, and payment QR.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="rounded-2xl overflow-hidden border border-[#CBD5E1] bg-white shadow-sm">
+            <img src="assets/shot_backup.png" alt="Offline storage and backups you keep" class="w-full h-auto block">
+          </div>
+          <h3 class="font-bold text-[#0F172A] text-[15.5px]">Your records stay on your phone</h3>
+          <p class="text-[13.5px] text-[#334155] leading-relaxed">Customer details and invoice history are saved locally on your device. Save one backup file with your bills, photos and signatures, lock it with your own password, and restore it on a new phone.</p>
+        </div>
+      </div>
+
+      <!-- SECONDARY FEATURE ROW -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-[#CBD5E1] space-y-1.5 shadow-sm">
+          <svg class="w-5 h-5 text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <h4 class="font-bold text-[#0F172A] text-[14px]">Partial &amp; full payments</h4>
+          <p class="text-[13px] text-[#334155] leading-relaxed">Log deposits, track remaining balances, issue payment receipts, and record write-offs.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-[#CBD5E1] space-y-1.5 shadow-sm">
+          <svg class="w-5 h-5 text-[#047857]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <h4 class="font-bold text-[#0F172A] text-[14px]">Profit &amp; loss summary</h4>
+          <p class="text-[13px] text-[#334155] leading-relaxed">See billed totals, expenses, unpaid receivables, and accountant-ready CSV exports.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-[#CBD5E1] space-y-1.5 shadow-sm">
+          <svg class="w-5 h-5 text-[#1D4ED8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <h4 class="font-bold text-[#0F172A] text-[14px]">Payment reminders</h4>
+          <p class="text-[13px] text-[#334155] leading-relaxed">Send polite due-date and overdue follow-up messages directly from your messaging app.</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-[#CBD5E1] space-y-1.5 shadow-sm">
+          <svg class="w-5 h-5 text-[#047857]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg>
+          <h4 class="font-bold text-[#0F172A] text-[14px]">Multi-business profiles</h4>
+          <p class="text-[13px] text-[#334155] leading-relaxed">Keep separate branding, tax settings, and numbering for more than one business.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section id="trades" class="py-12 sm:py-16 border-b border-[#E2E8F0] bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 space-y-6">
+      <div class="max-w-2xl space-y-1.5">
+        <p class="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider">Industries</p>
+        <h2 class="text-2xl sm:text-[30px] font-extrabold text-[#0F172A] tracking-tight">Ready-made item lists for common trades</h2>
+        <p class="text-sm text-[#334155]">Pick your line of work during setup to start with editable service items and default billing terms.</p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-[13.5px] font-semibold text-[#0F172A]">
+        <div class="px-4 py-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg">Electrical &amp; Solar</div>
+        <div class="px-4 py-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg">Plumbing &amp; HVAC</div>
+        <div class="px-4 py-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg">General Contracting</div>
+        <div class="px-4 py-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg">Painting &amp; Flooring</div>
+        <div class="px-4 py-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg">Carpentry &amp; Roofing</div>
+        <div class="px-4 py-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg">Auto Repair &amp; Detailing</div>
+        <div class="px-4 py-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg">Landscaping &amp; Cleaning</div>
+        <div class="px-4 py-3 bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg">IT, Web &amp; Freelance</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-12 sm:py-16 border-b border-[#E2E8F0] bg-[#F4F6FB]">
+    <div class="max-w-4xl mx-auto px-5 sm:px-6 space-y-8">
+      <div class="text-center space-y-1.5">
+        <p class="text-[11px] font-bold text-[#047857] uppercase tracking-wider">Pricing</p>
+        <h2 class="text-2xl sm:text-[32px] font-extrabold text-[#0F172A] tracking-tight">Free, with no limits</h2>
+        <p class="text-sm text-[#334155]">No subscription and no in-app purchases. ProBill is paid for by ads.</p>
+      </div>
+
+      <div class="p-6 bg-white border border-[#CBD5E1] rounded-2xl flex flex-col gap-5 shadow-sm">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+          <div class="space-y-3">
+          <h3 class="font-bold text-[#0F172A]">Included</h3>
+          <ul class="space-y-2.5 text-[13.5px] text-[#1E293B]">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#047857] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Unlimited invoices, estimates, and clients</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#047857] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Proof Bill: before and after photos, price, and customer signature in one PDF</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#047857] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Share, print, and back up without watching a video</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#047857] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Several business profiles and recurring invoices</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#047857] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Payment tracking and expenses</span>
+            </li>
+          </ul>
+          </div>
+          <div class="space-y-3">
+          <h3 class="font-bold text-[#0F172A]">How the ads work</h3>
+          <ul class="space-y-2.5 text-[13.5px] text-[#1E293B]">
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#047857] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Banner and native ads appear on some screens, and a full-screen ad may appear after you finish a task</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#047857] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Optional extras open with a short video: extra templates, the profit report, report exports, reminder templates, and removing the ProBill line from PDFs</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-[#047857] mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>If no video is available, the extra opens anyway</span>
+            </li>
+          </ul>
+          </div>
+        </div>
+        <a href="#download" class="block w-full text-center bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm py-3 rounded-lg transition-colors shadow-sm">
+          Get ProBill on Google Play
         </a>
-      </div>
-
-      <!-- FEATURE GRAPHIC SHOWCASE -->
-      <div class="pt-8 max-w-4xl mx-auto">
-        <div class="relative rounded-3xl overflow-hidden border-2 border-slate-800 shadow-2xl glow-blue">
-          <img src="assets/feature_graphic.jpg" alt="ProBill Feature Graphic" class="w-full h-auto object-cover">
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- SCREENSHOT GALLERY -->
-  <section id="features" class="py-16 sm:py-24 border-b border-slate-800 bg-slate-900/40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-      <div class="text-center space-y-3">
-        <h2 class="text-xs font-black text-cyan-400 uppercase tracking-widest">Built for the Field</h2>
-        <p class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">Everything You Need to Run Your Trade</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="space-y-4 text-center">
-          <div class="rounded-3xl overflow-hidden border-2 border-slate-800 shadow-xl glow-cyan hover:scale-[1.02] transition">
-            <img src="assets/screenshot_1.jpg" alt="Create Invoices in 30 Seconds" class="w-full h-auto object-cover">
-          </div>
-          <h3 class="font-black text-white text-base">⚡ 30-Second Estimates</h3>
-          <p class="text-xs text-slate-400">Real-time tax recalculation, dynamic line item quantity steppers, and advance payment tracking.</p>
-        </div>
-
-        <div class="space-y-4 text-center">
-          <div class="rounded-3xl overflow-hidden border-2 border-slate-800 shadow-xl glow-cyan hover:scale-[1.02] transition">
-            <img src="assets/screenshot_2.jpg" alt="Thermal POS & PDF Invoices" class="w-full h-auto object-cover">
-          </div>
-          <h3 class="font-black text-white text-base">🖨️ Thermal POS Receipts</h3>
-          <p class="text-xs text-slate-400">Bluetooth ESC/POS 58mm & 80mm receipt spooler with instant payment QR codes.</p>
-        </div>
-
-        <div class="space-y-4 text-center">
-          <div class="rounded-3xl overflow-hidden border-2 border-slate-800 shadow-xl glow-cyan hover:scale-[1.02] transition">
-            <img src="assets/screenshot_3.jpg" alt="100% Offline & BYOC Cloud" class="w-full h-auto object-cover">
-          </div>
-          <h3 class="font-black text-white text-base">🔒 100% Sovereign Privacy</h3>
-          <p class="text-xs text-slate-400">Zero developer databases. Backup directly to your personal Google Drive or Apple iCloud.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 34+ TRADE CATEGORIES -->
-  <section id="trades" class="py-16 sm:py-24 border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-      <div class="text-center space-y-2">
-        <h2 class="text-xs font-black text-cyan-400 uppercase tracking-widest">Industry-Specific</h2>
-        <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">34+ Pre-Configured Trade SOP Catalogues</p>
-        <p class="text-xs text-slate-400 max-w-xl mx-auto">Auto-populates items, standard labor rates, and part descriptions tailored to your domain.</p>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 text-xs font-bold">
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>⚡</span> Solar & EV</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>🔧</span> Auto Garage</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>🎥</span> Creators / Media</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>🏗️</span> Construction</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>🪠</span> Plumbing / MEP</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>❄️</span> HVAC & AC</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>🎨</span> Painting & Deco</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>💻</span> Tech / IT Services</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>🔒</span> Locksmith & CCTV</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>🚚</span> Logistics & Movers</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>🌿</span> Landscaping</div>
-        <div class="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center gap-2 text-slate-200"><span>✨</span> +23 More Trades</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING MATRIX -->
-  <section id="pricing" class="py-16 sm:py-24 border-b border-slate-800 bg-slate-900/30">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
-      <div class="text-center space-y-2">
-        <h2 class="text-xs font-black text-cyan-400 uppercase tracking-widest">Transparent Pricing</h2>
-        <p class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Free Forever or Pro Unlimited</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- FREE TIER -->
-        <div class="p-6 bg-slate-900 border-2 border-slate-800 rounded-3xl space-y-6">
-          <div>
-            <span class="text-xs font-black text-slate-400 uppercase">Starter</span>
-            <h3 class="text-2xl font-black text-white mt-1">Free Tier</h3>
-            <p class="text-xs text-slate-400 mt-1">Perfect for solo tradesmen starting out.</p>
-          </div>
-          <div class="text-3xl font-black text-white">$0 <span class="text-xs text-slate-500 font-bold">/ forever</span></div>
-          <ul class="space-y-2.5 text-xs text-slate-300">
-            <li class="flex items-center gap-2"><span>✓</span> 10 Invoices / Estimates per Month</li>
-            <li class="flex items-center gap-2"><span>✓</span> 34+ Trade Catalogues & SOPs</li>
-            <li class="flex items-center gap-2"><span>✓</span> 100% Offline Local SQLite Storage</li>
-            <li class="flex items-center gap-2"><span>✓</span> AdMob Sponsored Watermark</li>
-          </ul>
-        </div>
-
-        <!-- PRO TIER -->
-        <div class="p-6 bg-gradient-to-b from-blue-950/60 to-slate-900 border-2 border-cyan-500 rounded-3xl space-y-6 relative glow-cyan">
-          <div class="absolute top-4 right-4 bg-cyan-400 text-slate-950 font-black text-[10px] px-2.5 py-0.5 rounded-full uppercase">
-            POPULAR
-          </div>
-          <div>
-            <span class="text-xs font-black text-cyan-400 uppercase">Master Contractor</span>
-            <h3 class="text-2xl font-black text-white mt-1">Pro Unlimited</h3>
-            <p class="text-xs text-slate-400 mt-1">For growing contractors & enterprises.</p>
-          </div>
-          <div class="text-3xl font-black text-white">$9.99 <span class="text-xs text-slate-400 font-bold">/ month</span> <span class="text-xs text-emerald-400 font-bold block mt-1">or $79.99 / year (7-day trial)</span></div>
-          <ul class="space-y-2.5 text-xs text-slate-200">
-            <li class="flex items-center gap-2 text-cyan-300"><span>⚡</span> <strong>Unlimited Invoices & Clients</strong></li>
-            <li class="flex items-center gap-2 text-cyan-300"><span>⚡</span> <strong>100% Ad-Free (Zero Ads SDK)</strong></li>
-            <li class="flex items-center gap-2 text-cyan-300"><span>⚡</span> <strong>Remove Watermarks Permanently</strong></li>
-            <li class="flex items-center gap-2 text-cyan-300"><span>⚡</span> <strong>Automated Nightly Cloud Sync</strong></li>
-          </ul>
-        </div>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-slate-950 border-t border-slate-800 py-12 text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <img src="assets/app_icon.jpg" alt="ProBill Icon" class="w-8 h-8 rounded-xl">
+  <section id="guides" class="max-w-6xl mx-auto w-full px-5 sm:px-6 py-10"><h2 class="text-2xl font-extrabold mb-4">Guides</h2><ul class="grid sm:grid-cols-2 gap-2.5 text-[15px]"><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="invoices-and-estimates.html">Invoices and estimates on your phone</a></li><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="before-after-photo-invoice.html">Invoices with before and after photos</a></li><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="expenses-and-tax.html">Business expenses and tax</a></li><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="profit-and-loss.html">Profit and loss for a small business</a></li><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="price-list-and-tools.html">A price list for your trade</a></li><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="payment-reminders.html">Payment reminders that stay friendly</a></li><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="backup-and-security.html">Backup for your business records</a></li></ul></section>
+
+  <footer class="bg-white py-8 text-[12.5px] text-[#334155]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-5">
+      <div class="flex items-center gap-2.5">
+        <img src="assets/app_icon.png" alt="ProBill" class="w-8 h-8 rounded-lg">
         <div>
-          <span class="font-black text-sm text-white">ProBill: Estimates & Invoices</span>
-          <p class="text-[10px]">© 2026 Jini Media Inc. All rights reserved.</p>
+          <span class="font-bold text-[13.5px] text-[#0F172A] block leading-tight">ProBill: Estimates &amp; Invoices</span>
+          <span class="text-[11.5px] text-[#475569]">&copy; 2026 Jini Media Inc.</span>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-6 font-bold">
-        <a href="privacy-policy.html" class="hover:text-slate-300 transition">Privacy Policy</a>
-        <a href="terms-of-use.html" class="hover:text-slate-300 transition">Terms of Use</a>
-        <a href="data-safety.html" class="hover:text-slate-300 transition">Data Safety</a>
-        <a href="app-ads.txt" class="hover:text-slate-300 transition">app-ads.txt</a>
-        <a href="mailto:jinimedia.inc@gmail.com" class="text-blue-400 hover:text-white transition">jinimedia.inc@gmail.com</a>
-        <a href="https://github.com/jinimediainc-crypto/probill-website" target="_blank" class="hover:text-slate-300 transition flex items-center gap-1">
-          <span>GitHub</span> ➔
-        </a>
+      <div class="flex flex-wrap items-center justify-center gap-5 font-semibold">
+        <a href="privacy-policy.html" class="hover:text-[#0F172A] transition-colors">Privacy Policy</a>
+        <a href="terms-of-use.html" class="hover:text-[#0F172A] transition-colors">Terms of Use</a>
+        <a href="data-safety.html" class="hover:text-[#0F172A] transition-colors">Data Safety</a>
+        <a href="contact.html" class="hover:text-[#0F172A] transition-colors">Contact &amp; More Apps</a>
+        <a href="app-ads.txt" class="hover:text-[#0F172A] transition-colors">app-ads.txt</a>
+        <a href="mailto:jinimedia.inc@gmail.com" class="text-[#1D4ED8] hover:text-[#1E40AF] transition-colors">jinimedia.inc@gmail.com</a>
       </div>
     </div>
   </footer>

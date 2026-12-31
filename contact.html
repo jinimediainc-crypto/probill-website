@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact &amp; More Apps — ProBill &amp; Jini Media Inc</title>
+  <meta name="description" content="Contact Jini Media Inc support for ProBill, JINIFin, Shrinathji Nitya Niyam Path and Shradhanjali Card Maker. Report bugs, ask for help, or send privacy questions.">
+  <link rel="icon" type="image/png" href="assets/app_icon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#F4F6FB] text-[#0F172A] antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER -->
+  <header class="border-b border-[#CBD5E1] bg-white/95 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-5 h-[60px] flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/app_icon.png" alt="ProBill" class="w-8 h-8 rounded-lg shadow-sm">
+        <div class="leading-none">
+          <span class="font-extrabold text-[17px] text-[#0F172A] tracking-tight block">ProBill</span>
+          <span class="text-[9.5px] font-semibold tracking-[0.12em] text-[#475569] uppercase block mt-0.5">Jini Media Inc</span>
+        </div>
+      </a>
+      <a href="index.html" class="text-[13px] font-semibold text-[#1D4ED8] hover:text-[#1E40AF] transition-colors">
+        Back to Home
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 py-10 sm:py-12 w-full flex-1 space-y-8">
+    <div class="max-w-2xl space-y-2">
+      <p class="text-[11px] font-bold text-[#1D4ED8] uppercase tracking-wider">Support &amp; Contact</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0F172A] tracking-tight">Get in touch with Jini Media</h1>
+      <p class="text-[14.5px] text-[#334155] leading-relaxed">
+        Send us a message with your question or feedback. Add your email if you would like a confirmation reply.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+      <!-- CONTACT FORM -->
+      <section class="lg:col-span-2 bg-white border border-[#CBD5E1] rounded-2xl p-6 shadow-sm space-y-5">
+        <form id="contactForm" class="space-y-4">
+          <!-- Spam honeypot (hidden from humans) -->
+          <input id="websiteHp" type="text" name="website_hp" autocomplete="off" tabindex="-1" class="hidden" aria-hidden="true">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="topicSelect" class="block text-xs font-bold text-[#0F172A] mb-1.5">Regarding what?</label>
+              <select id="topicSelect" class="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
+                <option value="Bug report or crash">Bug report or crash</option>
+                <option value="Invoice or billing question">Invoice or billing question</option>
+                <option value="PDF, print or export issue">PDF, print or export issue</option>
+                <option value="Backup or restore issue">Backup or restore issue</option>
+                <option value="Ads or rewarded video issue">Ads or rewarded video issue</option>
+                <option value="Feature request">Feature request</option>
+                <option value="Privacy, data or legal question">Privacy, data or legal question</option>
+                <option value="Business or partnership inquiry">Business or partnership inquiry</option>
+                <option value="General question">General question</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="emailInput" class="block text-xs font-bold text-[#0F172A] mb-1.5">Your email (for auto-reply)</label>
+              <input id="emailInput" type="email" placeholder="you@example.com"
+                class="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
+            </div>
+          </div>
+
+          <div>
+            <label for="nameInput" class="block text-xs font-bold text-[#0F172A] mb-1.5">Your name (optional)</label>
+            <input id="nameInput" type="text" placeholder="Your name"
+              class="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]">
+          </div>
+
+          <div>
+            <label for="messageInput" class="block text-xs font-bold text-[#0F172A] mb-1.5">Message / details *</label>
+            <textarea id="messageInput" rows="5" required placeholder="Describe what happened, the screen name, or your question."
+              class="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2.5 text-sm text-[#0F172A] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="submit" id="submitBtn"
+              class="bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm px-5 py-2.5 rounded-lg transition-colors shadow-sm disabled:opacity-60">
+              Send Message
+            </button>
+            <button type="button" id="copyBtn"
+              class="bg-white hover:bg-[#F1F5F9] text-[#0F172A] border border-[#CBD5E1] font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors">
+              Copy Message
+            </button>
+            <span id="statusMsg" class="text-xs font-semibold"></span>
+          </div>
+
+          <p class="text-[11.5px] text-[#475569] pt-1">
+            Direct email: <a href="mailto:jinimedia.inc@gmail.com" class="font-semibold text-[#1D4ED8] hover:underline">jinimedia.inc@gmail.com</a>. Please do not include passwords or customer payment details.
+          </p>
+        </form>
+      </section>
+
+      <!-- MORE APPS BY JINI MEDIA -->
+      <aside class="bg-white border border-[#CBD5E1] rounded-2xl p-6 shadow-sm space-y-4">
+        <div>
+          <p class="text-[11px] font-bold text-[#047857] uppercase tracking-wider">Portfolio</p>
+          <h2 class="text-lg font-extrabold text-[#0F172A] mt-0.5">More Apps by Jini Media</h2>
+          <p class="text-xs text-[#475569] mt-1">Simple, practical apps built for everyday work and personal life.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-2.5">
+            <div class="flex items-start gap-3">
+              <img src="assets/jinifin_icon.png" alt="JiniFin logo" class="w-11 h-11 rounded-xl border border-[#CBD5E1] bg-white object-cover shrink-0 shadow-sm">
+              <div class="min-w-0">
+                <span class="block text-sm font-bold text-[#0F172A] leading-tight">JINIFin: Expense Tracker Vault</span>
+                <span class="block text-xs text-[#475569] mt-0.5">Track daily spending, budgets, and personal finances.</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://play.google.com/store/apps/details?id=com.jinimedia.jinifin_smart_expense_money_manager" target="_blank" rel="noopener noreferrer"
+                 aria-label="Get JiniFin on Google Play"
+                 class="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-[#1E293B] border border-[#0F172A] px-3 py-1.5 rounded-lg transition-colors">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.497-1.464V3.278c0-.54.181-1.05.497-1.464z"/>
+                  <path fill="#34A853" d="M17.213 8.58l-3.421 3.42 3.421 3.42 3.864-2.196c.734-.417.734-1.471 0-1.888L17.213 8.58z"/>
+                  <path fill="#FBBC04" d="M3.609 22.186L13.792 12l3.421 3.42-12.169 6.915c-.553.314-1.158.181-1.435-.149z"/>
+                  <path fill="#EA4335" d="M17.213 8.58L5.044 1.665c-.553-.314-1.158-.181-1.435.149L13.792 12l3.421-3.42z"/>
+                </svg>
+                <span class="text-left leading-none">
+                  <span class="block text-[7px] font-semibold text-slate-300 uppercase tracking-wider">Get it on</span>
+                  <span class="block text-[11px] font-bold text-white mt-0.5">Google Play</span>
+                </span>
+              </a>
+              <span aria-disabled="true"
+                    class="inline-flex items-center gap-2 bg-[#F1F5F9] border border-[#CBD5E1] px-3 py-1.5 rounded-lg">
+                <svg class="w-4 h-4 shrink-0 text-[#334155]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                </svg>
+                <span class="text-left leading-none">
+                  <span class="block text-[7px] font-semibold text-[#475569] uppercase tracking-wider">iOS App Store</span>
+                  <span class="block text-[11px] font-bold text-[#0F172A] mt-0.5">Coming soon</span>
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-2.5">
+            <div class="flex items-start gap-3">
+              <img src="assets/shrinathji_icon.png" alt="Shrinathji Nitya Niyam Path logo" class="w-11 h-11 rounded-xl border border-[#CBD5E1] bg-white object-cover shrink-0 shadow-sm">
+              <div class="min-w-0">
+                <span class="block text-sm font-bold text-[#0F172A] leading-tight">Shrinathji Nitya Niyam Path</span>
+                <span class="block text-xs text-[#475569] mt-0.5">Daily Pushtimarg prayers in Gujarati, Hindi and English.</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://play.google.com/store/apps/details?id=com.mobincube.shrinathji_pushti_nitya_niyam_path_book" target="_blank" rel="noopener noreferrer"
+                 aria-label="Get Shrinathji Nitya Niyam Path on Google Play"
+                 class="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-[#1E293B] border border-[#0F172A] px-3 py-1.5 rounded-lg transition-colors">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.497-1.464V3.278c0-.54.181-1.05.497-1.464z"/>
+                  <path fill="#34A853" d="M17.213 8.58l-3.421 3.42 3.421 3.42 3.864-2.196c.734-.417.734-1.471 0-1.888L17.213 8.58z"/>
+                  <path fill="#FBBC04" d="M3.609 22.186L13.792 12l3.421 3.42-12.169 6.915c-.553.314-1.158.181-1.435-.149z"/>
+                  <path fill="#EA4335" d="M17.213 8.58L5.044 1.665c-.553-.314-1.158-.181-1.435.149L13.792 12l3.421-3.42z"/>
+                </svg>
+                <span class="text-left leading-none">
+                  <span class="block text-[7px] font-semibold text-slate-300 uppercase tracking-wider">Get it on</span>
+                  <span class="block text-[11px] font-bold text-white mt-0.5">Google Play</span>
+                </span>
+              </a>
+              <span aria-disabled="true"
+                    class="inline-flex items-center gap-2 bg-[#F1F5F9] border border-[#CBD5E1] px-3 py-1.5 rounded-lg">
+                <svg class="w-4 h-4 shrink-0 text-[#334155]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                </svg>
+                <span class="text-left leading-none">
+                  <span class="block text-[7px] font-semibold text-[#475569] uppercase tracking-wider">iOS App Store</span>
+                  <span class="block text-[11px] font-bold text-[#0F172A] mt-0.5">Coming soon</span>
+                </span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] space-y-2.5">
+            <div class="flex items-start gap-3">
+              <img src="assets/shradhanjali_icon.png" alt="Shradhanjali Card Maker logo" class="w-11 h-11 rounded-xl border border-[#CBD5E1] bg-white object-cover shrink-0 shadow-sm">
+              <div class="min-w-0">
+                <span class="block text-sm font-bold text-[#0F172A] leading-tight">Shradhanjali Card Maker</span>
+                <span class="block text-xs text-[#475569] mt-0.5">Create respectful tribute and condolence cards quickly.</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="https://play.google.com/store/apps/details?id=com.jinimedia.sharaddhanjali_card_maker" target="_blank" rel="noopener noreferrer"
+                 aria-label="Get Shradhanjali Card Maker on Google Play"
+                 class="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-[#1E293B] border border-[#0F172A] px-3 py-1.5 rounded-lg transition-colors">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#4285F4" d="M3.609 1.814L13.792 12 3.61 22.186a2.37 2.37 0 0 1-.497-1.464V3.278c0-.54.181-1.05.497-1.464z"/>
+                  <path fill="#34A853" d="M17.213 8.58l-3.421 3.42 3.421 3.42 3.864-2.196c.734-.417.734-1.471 0-1.888L17.213 8.58z"/>
+                  <path fill="#FBBC04" d="M3.609 22.186L13.792 12l3.421 3.42-12.169 6.915c-.553.314-1.158.181-1.435-.149z"/>
+                  <path fill="#EA4335" d="M17.213 8.58L5.044 1.665c-.553-.314-1.158-.181-1.435.149L13.792 12l3.421-3.42z"/>
+                </svg>
+                <span class="text-left leading-none">
+                  <span class="block text-[7px] font-semibold text-slate-300 uppercase tracking-wider">Get it on</span>
+                  <span class="block text-[11px] font-bold text-white mt-0.5">Google Play</span>
+                </span>
+              </a>
+              <span aria-disabled="true"
+                    class="inline-flex items-center gap-2 bg-[#F1F5F9] border border-[#CBD5E1] px-3 py-1.5 rounded-lg">
+                <svg class="w-4 h-4 shrink-0 text-[#334155]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/>
+                </svg>
+                <span class="text-left leading-none">
+                  <span class="block text-[7px] font-semibold text-[#475569] uppercase tracking-wider">iOS App Store</span>
+                  <span class="block text-[11px] font-bold text-[#0F172A] mt-0.5">Coming soon</span>
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://play.google.com/store/apps/dev?id=8144998870222213938" target="_blank" rel="noopener noreferrer"
+           class="block text-center text-xs font-bold text-[#1D4ED8] hover:text-[#1E40AF] pt-1">
+          View all Jini Media apps on Google Play
+        </a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-white border-t border-[#E2E8F0] py-7 text-xs text-[#334155]">
+    <div class="max-w-5xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="font-medium">&copy; 2026 Jini Media Inc.</span>
+      <div class="flex flex-wrap items-center justify-center gap-5 font-semibold">
+        <a href="index.html" class="hover:text-[#0F172A]">Home</a>
+        <a href="privacy-policy.html" class="hover:text-[#0F172A]">Privacy Policy</a>
+        <a href="terms-of-use.html" class="hover:text-[#0F172A]">Terms of Use</a>
+        <a href="data-safety.html" class="hover:text-[#0F172A]">Data Safety</a>
+        <a href="app-ads.txt" class="hover:text-[#0F172A]">app-ads.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const SUPPORT_EMAIL = 'jinimedia.inc@gmail.com';
+    // Paste your deployed Google Apps Script Web App URL here to enable
+    // direct email delivery + automatic reply to the user's email.
+    const CONTACT_ENDPOINT = '';
+
+    // Auto-detect which app & website the message is coming from
+    const params = new URLSearchParams(window.location.search);
+    const host = (window.location.hostname || '').toLowerCase();
+    const fullUrl = window.location.href;
+    const rawReferrer = document.referrer || '';
+
+    function detectAppName() {
+      const fromQuery = (params.get('app') || '').trim();
+      if (fromQuery) return fromQuery;
+      const combined = `${host} ${rawReferrer}`.toLowerCase();
+      if (combined.includes('probill') || combined.includes('craftbill')) return 'ProBill: Estimates & Invoices';
+      if (combined.includes('jinifin') || combined.includes('apex')) return 'JINIFin: Expense Tracker Vault';
+      if (combined.includes('shrinathji')) return 'Shrinathji Nitya Niyam Path';
+      if (combined.includes('shradhanjali') || combined.includes('sharad')) return 'Shradhanjali Card Maker';
+      return 'ProBill: Estimates & Invoices';
+    }
+
+    const detectedApp = detectAppName();
+    const detectedFrom = (params.get('from') || '').trim() || (rawReferrer ? `Website (${host || 'web'})` : `Direct (${host || 'web'})`);
+    const detectedTopic = (params.get('topic') || '').trim();
+
+    if (detectedTopic) {
+      const topicSelect = document.getElementById('topicSelect');
+      for (const opt of topicSelect.options) {
+        if (opt.value.toLowerCase() === detectedTopic.toLowerCase()) {
+          topicSelect.value = opt.value;
+          break;
+        }
+      }
+    }
+
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    function setStatus(text, isError) {
+      statusMsg.textContent = text;
+      statusMsg.className = isError
+        ? 'text-xs font-semibold text-[#B91C1C]'
+        : 'text-xs font-semibold text-[#065F46]';
+    }
+
+    function buildPayload() {
+      const topic = document.getElementById('topicSelect').value;
+      const name = document.getElementById('nameInput').value.trim();
+      const email = document.getElementById('emailInput').value.trim();
+      const message = document.getElementById('messageInput').value.trim();
+      const websiteHp = document.getElementById('websiteHp').value;
+
+      const subject = `[${detectedApp}][${topic}] Support request`;
+      const lines = [
+        message,
+        '',
+        '---',
+        `App: ${detectedApp}`,
+        `Regarding: ${topic}`,
+        `From where: ${detectedFrom}`,
+        `Website URL: ${fullUrl}`,
+      ];
+      if (rawReferrer) lines.push(`Referrer: ${rawReferrer}`);
+      if (name) lines.push(`Name: ${name}`);
+      if (email) lines.push(`Reply Email: ${email}`);
+      lines.push(`Sent At: ${new Date().toISOString()}`);
+
+      return {
+        subject,
+        body: lines.join('\n'),
+        json: {
+          app: detectedApp,
+          topic,
+          fromWhere: detectedFrom,
+          websiteUrl: fullUrl,
+          referrer: rawReferrer,
+          platform: navigator.platform || 'Web',
+          name,
+          email,
+          message,
+          website_hp: websiteHp,
+        },
+      };
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const payload = buildPayload();
+      if (payload.json.message.length < 5) {
+        setStatus('Please enter a short message first.', true);
+        return;
+      }
+
+      if (CONTACT_ENDPOINT) {
+        submitBtn.disabled = true;
+        setStatus('Sending...', false);
+        try {
+          const res = await fetch(CONTACT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload.json),
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            form.reset();
+            setStatus(
+              data.autoReplied
+                ? 'Sent! A confirmation reply has been emailed to you.'
+                : 'Message sent to Jini Media support.',
+              false
+            );
+            submitBtn.disabled = false;
+            return;
+          }
+          setStatus((data && data.error) || 'Could not send message. Opening email app...', true);
+        } catch (_) {
+          setStatus('Connection error. Opening email app...', true);
+        }
+        submitBtn.disabled = false;
+      }
+
+      // Fallback: open pre-filled email client with auto-collected app & website context
+      const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(payload.subject)}&body=${encodeURIComponent(payload.body)}`;
+      window.location.href = mailto;
+      if (!CONTACT_ENDPOINT) {
+        setStatus('Opening your email app with auto-filled app & website details.', false);
+      }
+    });
+
+    copyBtn.addEventListener('click', async function () {
+      const payload = buildPayload();
+      if (payload.json.message.length < 5) {
+        setStatus('Please enter a short message first.', true);
+        return;
+      }
+      const text = `To: ${SUPPORT_EMAIL}\nSubject: ${payload.subject}\n\n${payload.body}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        setStatus('Message copied to clipboard.', false);
+      } catch (_) {
+        setStatus('Could not copy automatically. Email ' + SUPPORT_EMAIL, true);
+      }
+    });
+  </script>
+</body>
+</html>
